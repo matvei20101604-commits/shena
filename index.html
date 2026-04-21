@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Справочник: Производная функции | Приращения — треугольник △ (не перевёрнутый)</title>
+    <!-- Подключение MathJax для корректного отображения формул -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f1f5f9;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* навигационное меню (оглавление) */
+        .nav-toc {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1rem 1.8rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 1rem;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.94);
+        }
+
+        .nav-toc h3 {
+            font-size: 1.2rem;
+            margin: 0 0 0.6rem 0;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            row-gap: 0.6rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e40af;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border-bottom: 1px dotted transparent;
+        }
+
+        .nav-links a:hover {
+            color: #0f2b6d;
+            border-bottom-color: #3b82f6;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #334155;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            margin: 1.8rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #94a3b8;
+            display: inline-block;
+            color: #0f172a;
+            scroll-margin-top: 100px;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem 0;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            padding: 1.2rem 1.5rem;
+            transition: transform 0.1s ease, box-shadow 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+            padding-left: 0.75rem;
+        }
+
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            margin: 1rem 0;
+        }
+
+        .styled-table th {
+            background-color: #eef2ff;
+            text-align: left;
+            padding: 12px 16px;
+            font-weight: 600;
+            color: #1e293b;
+            border-bottom: 1px solid #cbd5e1;
+        }
+
+        .styled-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+            background-color: #ffffff;
+        }
+
+        .styled-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .two-col-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: #1e40af;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            display: inline-block;
+        }
+
+        footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #475569;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 2rem;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: #1e293b;
+            color: white;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.2s;
+            font-weight: 500;
+            z-index: 20;
+        }
+        .back-to-top:hover {
+            background: #0f172a;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-toc {
+                padding: 0.8rem 1rem;
+            }
+            h2 {
+                scroll-margin-top: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📐 Производная функции</h1>
+    <div class="subhead">Справочник по математическому анализу для СПО | Приращения обозначены прямым треугольником <strong>△</strong> (не перевёрнутым) | Все формулы через MathJax</div>
+
+    <!-- ОГЛАВЛЕНИЕ С ГИПЕРССЫЛКАМИ -->
+    <div class="nav-toc">
+        <h3>📑 Содержание справочника</h3>
+        <div class="nav-links">
+            <a href="#definitions">📌 Основные определения</a>
+            <a href="#geom-phys">📐 Геометрический и физический смысл</a>
+            <a href="#rules">⚙️ Правила дифференцирования</a>
+            <a href="#deriv-table">📚 Таблица производных</a>
+            <a href="#higher-order">📈 Производные высших порядков</a>
+            <a href="#monotony">📉 Монотонность и экстремумы</a>
+            <a href="#concavity">🔄 Выпуклость и перегибы</a>
+            <a href="#summary-formulas">🧮 Сводка формул</a>
+            <a href="#trig-derivs">📐 Тригонометрические</a>
+            <a href="#differential">📏 Дифференциал</a>
+            <a href="#research">🔬 Исследование функций</a>
+            <a href="#theorems">🔗 Теоретические замечания</a>
+            <a href="#log-diff">🧪 Логарифмическое дифференцирование</a>
+            <a href="#quick-table">⚡ Шпаргалка</a>
+        </div>
+    </div>
+
+    <!-- 1. ОСНОВНЫЕ ОПРЕДЕЛЕНИЯ (с прямым треугольником △ вместо Δ) -->
+    <h2 id="definitions">📌 Основные определения</h2>
+    <table class="styled-table">
+        <thead><tr><th>Термин</th><th>Определение (формула)</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Производная функции</strong> \( f'(x) \)</td>
+                <td>\( \displaystyle f'(x_0) = \lim_{\triangle x \to 0} \frac{\triangle f}{\triangle x} = \lim_{\triangle x \to 0} \frac{f(x_0+\triangle x)-f(x_0)}{\triangle x} \) <br> (если предел существует).</td>
+            </tr>
+            <tr>
+                <td><strong>Приращение аргумента</strong> \( \triangle x \)</td>
+                <td>\( \triangle x = x - x_0 \)</td>
+            </tr>
+            <tr>
+                <td><strong>Приращение функции</strong> \( \triangle f \)</td>
+                <td>\( \triangle f = f(x_0+\triangle x) - f(x_0) \)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 2. ГЕОМЕТРИЧЕСКИЙ И ФИЗИЧЕСКИЙ СМЫСЛ -->
+    <h2 id="geom-phys">📐 Геометрический и физический смысл</h2>
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-title">📐 Геометрический смысл</div>
+            <p>Значение производной \( f'(x_0) \) равно угловому коэффициенту касательной: \( k = f'(x_0) = \tg \alpha \).</p>
+            <p>Уравнение касательной: \( y = f(x_0) + f'(x_0)(x - x_0) \).</p>
+        </div>
+        <div class="card">
+            <div class="card-title">⚡ Физический смысл</div>
+            <p>Если \( s = s(t) \) — закон движения, то мгновенная скорость: \( v(t) = s'(t) \).</p>
+            <p>Ускорение: \( a(t) = v'(t) = s''(t) \).</p>
+        </div>
+    </div>
+
+    <!-- 3. ПРАВИЛА ДИФФЕРЕНЦИРОВАНИЯ -->
+    <h2 id="rules">⚙️ Правила дифференцирования</h2>
+    <div class="card-grid">
+        <div class="card"><div class="card-title">Сумма / разность</div><p>\( (u \pm v)' = u' \pm v' \)</p></div>
+        <div class="card"><div class="card-title">Произведение</div><p>\( (u \cdot v)' = u'v + uv' \)</p></div>
+        <div class="card"><div class="card-title">Постоянный множитель</div><p>\( (C \cdot u)' = C \cdot u' \)</p></div>
+        <div class="card"><div class="card-title">Частное</div><p>\( \left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2},\quad v\neq0 \)</p></div>
+        <div class="card"><div class="card-title">Сложная функция</div><p>\( \bigl(f(g(x))\bigr)' = f'(g(x)) \cdot g'(x) \)</p></div>
+    </div>
+
+    <!-- 4. ТАБЛИЦА ПРОИЗВОДНЫХ (ПОЛНАЯ) -->
+    <h2 id="deriv-table">📚 Таблица производных элементарных функций</h2>
+    <div class="two-col-layout">
+        <div class="col">
+            <table class="styled-table">
+                <tr><th>Функция \( f(x) \)</th><th>Производная \( f'(x) \)</th></tr>
+                <tr><td>\( C \) (константа)</td><td>\( 0 \)</td></tr>
+                <tr><td>\( x \)</td><td>\( 1 \)</td></tr>
+                <tr><td>\( x^n \)</td><td>\( n x^{n-1} \)</td></tr>
+                <tr><td>\( \sqrt{x} \)</td><td>\( \frac{1}{2\sqrt{x}} \)</td></tr>
+                <tr><td>\( a^x \)</td><td>\( a^x \ln a \)</td></tr>
+                <tr><td>\( e^x \)</td><td>\( e^x \)</td></tr>
+                <tr><td>\( \ln x \)</td><td>\( \frac{1}{x} \)</td></tr>
+                <tr><td>\( \log_a x \)</td><td>\( \frac{1}{x \ln a} \)</td></tr>
+            </table>
+        </div>
+        <div class="col">
+            <table class="styled-table">
+                <tr><th>Функция \( f(x) \)</th><th>Производная \( f'(x) \)</th></tr>
+                <tr><td>\( \sin x \)</td><td>\( \cos x \)</td></tr>
+                <tr><td>\( \cos x \)</td><td>\( -\sin x \)</td></tr>
+                <tr><td>\( \operatorname{tg} x \)</td><td>\( \frac{1}{\cos^2 x} \)</td></tr>
+                <tr><td>\( \operatorname{ctg} x \)</td><td>\( -\frac{1}{\sin^2 x} \)</td></tr>
+                <tr><td>\( \arcsin x \)</td><td>\( \frac{1}{\sqrt{1-x^2}} \)</td></tr>
+                <tr><td>\( \arccos x \)</td><td>\( -\frac{1}{\sqrt{1-x^2}} \)</td></tr>
+                <tr><td>\( \arctg x \)</td><td>\( \frac{1}{1+x^2} \)</td></tr>
+                <tr><td>\( \operatorname{arcctg} x \)</td><td>\( -\frac{1}{1+x^2} \)</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- 5. ПРОИЗВОДНЫЕ ВЫСШИХ ПОРЯДКОВ -->
+    <h2 id="higher-order">📈 Производные высших порядков</h2>
+    <table class="styled-table">
+        <thead><tr><th>Понятие</th><th>Определение</th></tr></thead>
+        <tbody>
+            <tr><td>Вторая производная \( f''(x) \)</td><td>\( f''(x) = (f'(x))' \)</td></tr>
+            <tr><td>Производная n-го порядка</td><td>\( f^{(n)}(x) = \bigl( f^{(n-1)}(x) \bigr)' \)</td></tr>
+            <tr><td>Физический смысл \( S''(t) \)</td><td>\( a(t) = S''(t) \) — ускорение</td></tr>
+        </tbody>
+    </table>
+
+    <!-- 6. МОНОТОННОСТЬ И ЭКСТРЕМУМЫ -->
+    <h2 id="monotony">📉 Монотонность и точки экстремума</h2>
+    <div class="card-grid">
+        <div class="card"><div class="card-title">📈 Возрастание</div><p>\( f'(x) > 0 \) на интервале → функция возрастает.</p></div>
+        <div class="card"><div class="card-title">📉 Убывание</div><p>\( f'(x) < 0 \) на интервале → функция убывает.</p></div>
+        <div class="card"><div class="card-title">🔍 Критические точки</div><p>Внутренние точки, где \( f'(x)=0 \) или не существует.</p></div>
+        <div class="card"><div class="card-title">🏔️ Признак максимума</div><p>Смена знака производной с \( + \) на \( - \) → максимум.</p></div>
+        <div class="card"><div class="card-title">⛰️ Признак минимума</div><p>Смена знака с \( - \) на \( + \) → минимум.</p></div>
+        <div class="card"><div class="card-title">📌 Теорема Ферма</div><p>Если \( x_0 \) — экстремум и \( f'(x_0) \) существует, то \( f'(x_0)=0 \).</p></div>
+    </div>
+
+    <!-- 7. ВЫПУКЛОСТЬ И ПЕРЕГИБЫ -->
+    <h2 id="concavity">🔄 Выпуклость, вогнутость и точки перегиба</h2>
+    <table class="styled-table">
+        <thead><tr><th>Условие</th><th>Геометрическая характеристика</th></tr></thead>
+        <tbody>
+            <tr><td>\( f''(x) > 0 \)</td><td>График вогнутый вниз (выпуклый вниз)</td></tr>
+            <tr><td>\( f''(x) < 0 \)</td><td>График выпуклый вверх</td></tr>
+            <tr><td>Критические точки 2-го рода</td><td>\( f''(x) = 0 \) или не существует</td></tr>
+            <tr><td>Точка перегиба</td><td>\( f''(x) \) меняет знак</td></tr>
+        </tbody>
+    </table>
+    <div class="card"><div class="card-title">🧠 Достаточное условие перегиба</div><p>Если \( f''(x_0)=0 \) и вторая производная меняет знак в \( x_0 \), то \( x_0 \) — точка перегиба.</p></div>
+
+    <!-- 8. СВОДКА ВАЖНЫХ ФОРМУЛ -->
+    <h2 id="summary-formulas">🧮 Сводка важных формул</h2>
+    <div class="two-col-layout">
+        <div class="col"><table class="styled-table"><tr><th>Тип</th><th>Формула</th></tr><tr><td>Степенная</td><td>\( (x^n)' = n x^{n-1} \)</td></tr><tr><td>Показательная</td><td>\( (a^x)' = a^x \ln a \)</td></tr><tr><td>Экспонента</td><td>\( (e^x)' = e^x \)</td></tr></table></div>
+        <div class="col"><table class="styled-table"><tr><th>Тип</th><th>Формула</th><tr><td>Логарифмическая</td><td>\( (\log_a x)' = \frac{1}{x \ln a} \)</td></tr><tr><td>Натуральный логарифм</td><td>\( (\ln x)' = \frac{1}{x} \)</td></tr><tr><td>Корень</td><td>\( (\sqrt{x})' = \frac{1}{2\sqrt{x}} \)</td></tr></table></div>
+    </div>
+
+    <!-- 9. ТРИГОНОМЕТРИЧЕСКИЕ И ОБРАТНЫЕ -->
+    <h2 id="trig-derivs">📐 Производные тригонометрических и обратных функций</h2>
+    <div class="card-grid">
+        <div class="card"><div class="card-title">Синус и косинус</div><p>\( (\sin x)' = \cos x \)<br>\( (\cos x)' = -\sin x \)</p></div>
+        <div class="card"><div class="card-title">Тангенс и котангенс</div><p>\( (\operatorname{tg} x)' = \frac{1}{\cos^2 x} \)<br>\( (\operatorname{ctg} x)' = -\frac{1}{\sin^2 x} \)</p></div>
+        <div class="card"><div class="card-title">Арксинус / арккосинус</div><p>\( (\arcsin x)' = \frac{1}{\sqrt{1-x^2}} \)<br>\( (\arccos x)' = -\frac{1}{\sqrt{1-x^2}} \)</p></div>
+        <div class="card"><div class="card-title">Арктангенс / арккотангенс</div><p>\( (\arctg x)' = \frac{1}{1+x^2} \)<br>\( (\operatorname{arcctg} x)' = -\frac{1}{1+x^2} \)</p></div>
+    </div>
+
+    <!-- 10. ДИФФЕРЕНЦИАЛ -->
+    <h2 id="differential">📏 Дифференциал функции</h2>
+    <div class="card">
+        <p>Дифференциал функции \( y = f(x) \): \( dy = f'(x) \, dx \), где \( dx = \triangle x \).</p>
+        <p>Приближённые вычисления: \( f(x_0 + \triangle x) \approx f(x_0) + f'(x_0) \triangle x \).</p>
+    </div>
+
+    <!-- 11. ИССЛЕДОВАНИЕ ФУНКЦИЙ -->
+    <h2 id="research">🔬 Исследование функции с помощью производной</h2>
+    <div class="card">
+        <div class="card-title">📋 Типовой план (СПО)</div>
+        <ol style="padding-left: 1.5rem;">
+            <li>Найти область определения.</li>
+            <li>Вычислить \( f'(x) \).</li>
+            <li>Найти критические точки: \( f'(x)=0 \) или не существует.</li>
+            <li>Определить интервалы монотонности.</li>
+            <li>Найти экстремумы.</li>
+            <li>Вычислить \( f''(x) \), найти интервалы выпуклости и точки перегиба.</li>
+            <li>Построить график.</li>
+        </ol>
+        <p>Пример: \( f(x)=x^3-3x \) → \( f'(x)=3x^2-3 \), экстремумы при \( x=\pm1 \), \( f''(x)=6x \) → перегиб в \( x=0 \).</p>
+    </div>
+
+    <!-- 12. ТЕОРЕТИЧЕСКИЕ ЗАМЕЧАНИЯ -->
+    <h2 id="theorems">🔗 Важные теоретические замечания</h2>
+    <div class="card-grid">
+        <div class="card"><div class="card-title">✅ Дифференцируемость → непрерывность</div><p>Если функция дифференцируема в точке, то она непрерывна в этой точке. Обратное неверно.</p></div>
+        <div class="card"><div class="card-title">📌 Левая и правая производные</div><p>\( f'(x_0) \) существует ⇔ \( f'_-(x_0) = f'_+(x_0) \).</p></div>
+    </div>
+
+    <!-- 13. ЛОГАРИФМИЧЕСКОЕ ДИФФЕРЕНЦИРОВАНИЕ -->
+    <h2 id="log-diff">🧪 Логарифмическое дифференцирование</h2>
+    <div class="card">
+        <p>Метод для функций вида \( y = u(x)^{v(x)} \):</p>
+        <p>\( \ln y = v(x) \ln u(x) \) → \( \frac{y'}{y} = v'(x)\ln u(x) + v(x)\frac{u'(x)}{u(x)} \) → \( y' = y \cdot \bigl( \dots \bigr) \).</p>
+        <p>Пример: \( y = x^x \) → \( y' = x^x (\ln x + 1) \).</p>
+    </div>
+
+    <!-- 14. БЫСТРАЯ ТАБЛИЦА-ШПАРГАЛКА -->
+    <h2 id="quick-table">⚡ Быстрая таблица (шпаргалка)</h2>
+    <table class="styled-table">
+        <thead><tr><th>Функция</th><th>Производная</th><th>Функция</th><th>Производная</th></tr></thead>
+        <tbody>
+            <tr><td>\( x^n \)</td><td>\( n x^{n-1} \)</td><td>\( \ln|x| \)</td><td>\( \frac{1}{x} \)</td></tr>
+            <tr><td>\( e^{kx} \)</td><td>\( k e^{kx} \)</td><td>\( \sin(kx) \)</td><td>\( k \cos(kx) \)</td></tr>
+            <tr><td>\( \cos(kx) \)</td><td>\( -k \sin(kx) \)</td><td>\( \sqrt{x} \)</td><td>\( \frac{1}{2\sqrt{x}} \)</td></tr>
+            <tr><td>\( \frac{1}{x} \)</td><td>\( -\frac{1}{x^2} \)</td><td>\( \arctg x \)</td><td>\( \frac{1}{1+x^2} \)</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        📖 Справочник по математическому анализу для СПО. Все формулы отображаются с помощью MathJax.<br>
+        ✨ Обозначение приращений — прямой треугольник <strong>△</strong> (не перевёрнутый).<br>
+        Гиперссылки в оглавлении позволяют мгновенно переходить к разделам. © Производная функции.
+    </footer>
+</div>
+<a href="#" class="back-to-top">⬆ Наверх</a>
+</body>
+</html>
